@@ -43,7 +43,7 @@ The response is a JSON encoded array of file objects:
 
 ## Updating Meta-Data
 
-  PUT https://document-storage-production-dot-remarkable-production.appspot.com/document-storage/json/2/upload/update-status'
+    PUT https://document-storage-production-dot-remarkable-production.appspot.com/document-storage/json/2/upload/update-status'
 
 Payload is a JSON array as described under Listing Files. You can use this to 'move' or 'rename' an item.  Since an array is passed, it might be possible to change multiple objects at once.
 
