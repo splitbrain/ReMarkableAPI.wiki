@@ -1,5 +1,3 @@
-# Authentication
-
 In general all API requests require a Bearer Authentication token which is send as a header in every request. The authenticatio API endpoint handles the creation and refreshing this token.
 
 ## Registering a Device
