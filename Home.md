@@ -3,5 +3,5 @@ The ReMarkable Paper tablet and the desktop and mobile clients use the same API 
 Using this is on your own risk. Do NOT contact the ReMarkable support team if anything doesn't work as described here.
 
 * [Authentication](../Authentication)
-* [Service Discovery](../Service Discovery)
+* [Service Discovery](../Service+Discovery)
 * [Storage](../Storage)
