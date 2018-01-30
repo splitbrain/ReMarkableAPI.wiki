@@ -1,0 +1,1 @@
+Use of this API is on your own risk. Do NOT contact the reMarkable support team if anything doesn't work as described here. This project is not affiliated with reMarkable AS, Oslo.
