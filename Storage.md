@@ -26,7 +26,7 @@ The response is a JSON encoded array of file objects:
 ```
 
 * `ID` the unique ID of this object
-* `Version` the version, increased on every open/edit/close cycle on the tablet
+* `Version` the version, increased on every open/edit/close cycle on the tablet. Counting starts at `1`.
 * `Message` FIXME maybe filled when Success is false?
 * `Success` FIXME when is this false?
 * `BlobURLGet` FIXME probably the download URL, empty for the `docs` request
@@ -37,7 +37,7 @@ The response is a JSON encoded array of file objects:
   * `CollectionType` for Folders
   * FIXME what else?
 * `VissibleName` the actual name. Yes, there is a typo in this key.
-* `CurrentPage` the currently open page, starting at 0
+* `CurrentPage` the currently open page, starting at `0`
 * `Bookmarked` is this bookmarked?
 * `Parent` the ID of the parent object or empty if this is a top level object
 
