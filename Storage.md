@@ -1,4 +1,4 @@
-This is the interesting API. The current endpoint is document-storage-production-dot-remarkable-production.appspot.com, but the Service Discovery should be used to make sure that the right one is used.
+This is the interesting API. The current endpoint is `document-storage-production-dot-remarkable-production.appspot.com`, but the [Service Discovery](Service-Discovery) should be used to make sure that the right one is used.
 
 All requests should be made with a Bearer authentication header.
 
