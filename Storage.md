@@ -1,12 +1,55 @@
 This is the interesting API. The current endpoint is `document-storage-production-dot-remarkable-production.appspot.com`, but the [Service Discovery](Service-Discovery) should be used to make sure that the right one is used.
 
-All requests should be made with a Bearer authentication header.
+All requests should be made with a Bearer authentication header. Input and Output is JSON.
 
-## Listing Files
+## General Item Info
+
+The Storage API uses a JSON object to represent individual file or folder items. These items are passed to and from the calls described below. Not all of the fields are always present or needed.
+
+```
+{
+	"ID": "10280264-2546-4319-a150-0cd02ca69c2d",
+	"Version": 2,
+	"Message": "",
+	"Success": true,
+	"BlobURLGet": "",
+	"BlobURLGetExpires": "0001-01-01T00:00:00Z",
+	"ModifiedClient": "2018-01-24T21:02:59.624624Z",
+	"Type": "CollectionType",
+	"VissibleName": "Projects",
+	"CurrentPage": 0,
+	"Bookmarked": false,
+	"Parent": "6d6ad886-5d8d-4b3e-aa6f-b05d46d31e83"
+}
+```
+
+| `ID`      | uuid  | The unique ID of this object. UUID-4 format |
+| `Version` | integer | The item's version counting starts at `1` |
+| `Message` | string  | This is used in API replies to return error messages regarding this item |
+| `Success` | boolean | This is used in API replies to signal that an error occurred handling this item (=false) |
+| `BlobURLGet` | string | FIXME probably the download URL |
+| `BlobURLGetExpires` | datetime | when above URL expires |
+| `BlobURLPut` | string | Where the data for the file can be uploaded |
+| `BlobURLPutExpires` | datetime | when above URL expires |
+| `ModifiedClient` | datetime | The last modified date time as set on the client that created the item |
+| `Type` | type | The type of the object. See below for available types
+| `VissibleName` | string | The file's label. Yes, there is a typo in this key. |
+| `CurrentPage` | integer | The currently open page, starting at `0` |
+| `Bookmarked` | boolean | is this bookmarked? |
+| `Parent` | uuid | The ID of the parent object or empty if this is a top level object |
+
+The `Type` is sent as string using the following values:
+
+  * `DocumentType` for Notebooks
+  * `CollectionType` for Folders
+
+Note that all calls accepting items as input, expect an array of items and will alway return a corresponding array of items. However the example PHP implementation will always pass single items (eg. arrays of a single item) to make error handling easier.
+
+## Listing Items
 
     GET https://document-storage-production-dot-remarkable-production.appspot.com/document-storage/json/2/docs
 
-The response is a JSON encoded array of file objects:
+The response is a JSON encoded array of items:
 
 ```json
 [{
@@ -25,21 +68,7 @@ The response is a JSON encoded array of file objects:
 },...]
 ```
 
-* `ID` the unique ID of this object
-* `Version` the version, increased on every open/edit/close cycle on the tablet. Counting starts at `1`.
-* `Message` FIXME maybe filled when Success is false?
-* `Success` FIXME when is this false?
-* `BlobURLGet` FIXME probably the download URL, empty for the `docs` request
-* `BlobURLGetExpires` when above URL expires, always in the past for the `docs` request
-* `ModifiedClient` the last modified datetime
-* `Type` the type of the object
-  * `DocumentType` for Notebooks
-  * `CollectionType` for Folders
-  * FIXME what else?
-* `VissibleName` the actual name. Yes, there is a typo in this key.
-* `CurrentPage` the currently open page, starting at `0`
-* `Bookmarked` is this bookmarked?
-* `Parent` the ID of the parent object or empty if this is a top level object
+Note, that the `BlobURLGet` values are always empty in this call.
 
 ## Updating Meta-Data
 
