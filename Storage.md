@@ -22,8 +22,9 @@ The Storage API uses a JSON object to represent individual file or folder items.
 	"Parent": "6d6ad886-5d8d-4b3e-aa6f-b05d46d31e83"
 }
 ```
-
-| `ID`      | uuid  | The unique ID of this object. UUID-4 format |
+| Field | Type | Description |
+| ------- | ----- | ---- |
+| `ID`      | uuid  | The unique ID of this object. UUID-4 format. This is always required! |
 | `Version` | integer | The item's version counting starts at `1` |
 | `Message` | string  | This is used in API replies to return error messages regarding this item |
 | `Success` | boolean | This is used in API replies to signal that an error occurred handling this item (=false) |
