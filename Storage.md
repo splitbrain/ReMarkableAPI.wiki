@@ -107,7 +107,7 @@ Newly created elements always need to have a `Version` of `1`!
 
 The following payload creates a new folder named `A Folder` at the top level.
 
-```code
+```json
 [{
     "ID": "1dd71dfc-a463-4317-9428-ece0bff128b9",
     "Parent": "",
@@ -120,9 +120,11 @@ The following payload creates a new folder named `A Folder` at the top level.
 
 ### Response Example
 
-The following example shows the result returned by the API. Please note that the result always contains a `BlobURLPut` attribute, even for created folders. For folders it should be ignored. For documents, the actual file content (PDF format) should be sent to the given `BlobURLPut` URL using the `PUT` method.
+The following example shows the result returned by the API. Please note that not the complete Item MetaData is returned, only the minimal data to identify the new item and the upload URL is contained.
 
-```
+The result always contains a `BlobURLPut` attribute, even for created folders. For folders it should be ignored. For documents, the actual file content (PDF format) should be sent to the given `BlobURLPut` URL using the `PUT` method.
+
+```json
 [{
 	"ID": "1dd71dfc-a463-4317-9428-ece0bff128b9",
 	"Version": 1,
@@ -139,4 +141,25 @@ The following example shows the result returned by the API. Please note that the
 
 ## Deleting an Item
 
+| Method | Endpoint | Payload | Result |
+| ------ | -------- | ------- | ------ |
+| `PUT`  | `/document-storage/json/2/delete` | list of items | list of items |
+
+This allows for deleting items. It is only needed to pass two attributes: the `ID` and the `Version`. The `Version` needs to match the current version on the server.
+
+:?: is it possible to access/restore earlier versions?
+
+:?: should the actual file content be deleted as well? How?
+
+### Payload Example
+
+```json
+[{
+    "ID": "1dd71dfc-a463-4317-9428-ece0bff128b9",
+    "Version": 1
+}]
+```
+
+
 ## Downloading a File
+
