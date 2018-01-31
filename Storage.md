@@ -6,6 +6,8 @@ All requests should be made with a Bearer authentication header. Input and Outpu
 
 The Storage API uses a JSON object to represent individual file or folder items. These items are passed to and from the calls described below. Not all of the fields are always present or needed.
 
+The items used in the API are similar but not the same as the [*.metadata files](http://remarkablewiki.com/index.php?title=Filesystem_layout#Metadata_file_format) located on the reMarkable device itself.
+
 ```
 {
 	"ID": "10280264-2546-4319-a150-0cd02ca69c2d",
@@ -43,6 +45,8 @@ The `Type` is sent as string using the following values:
 
   * `DocumentType` for Notebooks
   * `CollectionType` for Folders
+
+datetimes are specified in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
 
 Note that all calls accepting items as input, expect an array of items and will alway return a corresponding array of items. However the example PHP implementation will always pass single items (eg. arrays of a single item) to make error handling easier.
 
