@@ -105,6 +105,8 @@ You need to create the `ID` (UUID-4) yourself. It is recommended to set the `Vis
 
 Newly created elements always need to have a `Version` of `1`!
 
+:exclamation: it seems this can NOT be used to create folders. Instead those are created via update/status above!?
+
 ### Payload Example
 
 The following payload creates a new folder named `A Folder` at the top level.
