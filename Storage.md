@@ -60,6 +60,8 @@ This call queries *all* folders and files available. The reMarkable Tablet store
 
 The response is an array of items in no apparent order. You will need to make sense of the hierarchy by inspecting the `Parent` attribute of each item. Items with an empty `Parent` attribute are located at the root level.
 
+### Response Example
+
 ```json
 [{
 	"ID": "10280264-2546-4319-a150-0cd02ca69c2d",
@@ -74,7 +76,7 @@ The response is an array of items in no apparent order. You will need to make se
 	"CurrentPage": 0,
 	"Bookmarked": false,
 	"Parent": "6d6ad886-5d8d-4b3e-aa6f-b05d46d31e83"
-},...]
+}]
 ```
 
 Note, that the `BlobURLGet` values are always empty and expire in the past in this call's result.
