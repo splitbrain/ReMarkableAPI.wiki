@@ -113,7 +113,7 @@ The following payload creates a new folder named `A Folder` at the top level.
     "Parent": "",
     "Type": "CollectionType",
     "VissibleName": "A Folder",
-    "ModifiedClient": "2018-01-24T21:02:59.624624Z"
+    "ModifiedClient": "2018-01-24T21:02:59.624624Z",
     "Version": 1
 }]
 ```
