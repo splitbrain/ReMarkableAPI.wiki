@@ -149,9 +149,9 @@ The result always contains a `BlobURLPut` attribute, even for created folders. F
 
 This allows for deleting items. It is only needed to pass two attributes: the `ID` and the `Version`. The `Version` needs to match the current version on the server.
 
-:?: is it possible to access/restore earlier versions?
+:question: is it possible to access/restore earlier versions?
 
-:?: should the actual file content be deleted as well? How?
+:question: should the actual file content be deleted as well? How?
 
 ### Payload Example
 
