@@ -50,7 +50,7 @@ datetimes are specified in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) fo
 
 Note that all calls accepting items as input, expect an array of items and will alway return a corresponding array of items. However the example PHP implementation will always pass single items (eg. arrays of a single item) to make error handling easier.
 
-## Listing Items
+## Listing Item Information
 
 | Method | Endpoint | Payload | Result |
 | ------ | -------- | ------- | ------ |
@@ -78,45 +78,49 @@ The response is an array of items in no apparent order. You will need to make se
 	"Parent": "6d6ad886-5d8d-4b3e-aa6f-b05d46d31e83"
 }]
 ```
+### Optional parameters
 
-Note, that the `BlobURLGet` values are always empty and expire in the past in this call's result.
+| Parameter | Type   | Description |
+| --------- | ------ | ----------- |
+| `doc`     | UUID-4 | When this parameter is present only the given document is returned. The result is still an array! |
+| `withBlob` | boolean | When any trueish value is passed, the results will contain a valid `BlobURLGet` attribute that can be used to download the document |
 
-## Updating Meta-Data
+### Downloading
+
+When you pass the `withBlob` parameter, you can download the document data from the returned `BlobURLGet` attribute using a simple GET request.
+
+The data you receive is a Zip-File containing the data described in the [reMarkable Wiki](http://remarkablewiki.com/index.php?title=Filesystem_layout#User_data_directory_structure) namely:
+
+* `{id}.content`
+* `{id}.pagedata`
+* `{id}.lines` if there are any drawings
+* `{id}.pdf` if this is a document (not a notebook)
+* `{id}.thumbnails/*.jpg` Thumbnail files per page
+
+There seems to be no way to download a readymade annotated PDF. You would need to create this yourself by combining the PDF and the lines file.
+
+## Uploading a Document
 
 | Method | Endpoint | Payload | Result |
 | ------ | -------- | ------- | ------ |
-| `PUT`  | `document-storage/json/2/upload/update-status` | list of items | list of items |
+| `PUT`  | `document-storage/json/2/upload/request` | list of items | list of items |
 
-This call allows you to update the metadata of an existing item. You can use this to *move* or *rename* items or to *bookmark* them.
-
-:question: do you need to pass a complete item? Or just the `ID` and the attributes you want to change?
-
-:question: what happens if you change the `Version`?
-
-## Adding an Item
-
-| Method | Endpoint | Payload | Result |
-| ------ | -------- | ------- | ------ |
-| `PUT`  | `document-storage/json/2/upload/update-status` | list of items | list of items |
-
-To create an item you create have the metadata first, then upload the actual data to the returned `BlobURLPut`. 
+To create a documet you have to create the metadata first, then upload the actual data to the returned `BlobURLPut`. Until the upload hasn't happened, no metadata entry will be visible on the cloud storage.
 
 You need to create the `ID` (UUID-4) yourself. It is recommended to set the `VissibleName` and `ModifiedClient` attributes as well, but the API will accept requests without those attributes (the can be changed later through the `upload/update-status` call).
 
 Newly created elements always need to have a `Version` of `1`!
 
-:exclamation: it seems this can NOT be used to create folders. Instead those are created via update/status above!?
-
 ### Payload Example
 
-The following payload creates a new folder named `A Folder` at the top level.
+The following payload creates a new folder named `A Document` at the top level.
 
 ```json
 [{
     "ID": "1dd71dfc-a463-4317-9428-ece0bff128b9",
     "Parent": "",
-    "Type": "CollectionType",
-    "VissibleName": "A Folder",
+    "Type": "DocumentType",
+    "VissibleName": "A Document",
     "ModifiedClient": "2018-01-24T21:02:59.624624Z",
     "Version": 1
 }]
@@ -126,7 +130,7 @@ The following payload creates a new folder named `A Folder` at the top level.
 
 The following example shows the result returned by the API. Please note that not the complete Item MetaData is returned, only the minimal data to identify the new item and the upload URL is contained.
 
-The result always contains a `BlobURLPut` attribute, even for created folders. For folders it should be ignored. For documents, the actual file content (PDF format) should be sent to the given `BlobURLPut` URL using the `PUT` method.
+The result contains a `BlobURLPut` attribute where the actual file content (PDF format) should be sent to using the `PUT` method.
 
 ```json
 [{
@@ -142,6 +146,20 @@ The result always contains a `BlobURLPut` attribute, even for created folders. F
 :?: how are ebooks and PDFs differentiated?
 
 :?: how to upload a new version of an existing file?
+
+## Updating Meta-Data and creating Folders
+
+| Method | Endpoint | Payload | Result |
+| ------ | -------- | ------- | ------ |
+| `PUT`  | `document-storage/json/2/upload/update-status` | list of items | list of items |
+
+This call allows you to update the metadata of an existing item. You can use this to *move* or *rename* items or to *bookmark* them.
+
+This call is also used to create folders. When creating a new folder the version needs to start at `1`. Creating a folder follows the same rules as creating the metadata for a File Upload.
+
+:question: do you need to pass a complete item? Or just the `ID` and the attributes you want to change?
+
+:question: what happens if you change the `Version`?
 
 ## Deleting an Item
 
@@ -163,7 +181,3 @@ This allows for deleting items. It is only needed to pass two attributes: the `I
     "Version": 1
 }]
 ```
-
-
-## Downloading a File
-
