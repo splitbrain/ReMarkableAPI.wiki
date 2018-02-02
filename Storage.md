@@ -105,7 +105,7 @@ There seems to be no way to download a readymade annotated PDF. You would need t
 | ------ | -------- | ------- | ------ |
 | `PUT`  | `document-storage/json/2/upload/request` | list of items | list of items |
 
-To create a documet you have to create the metadata first, then upload the actual data to the returned `BlobURLPut`. Until the upload hasn't happened, no metadata entry will be visible on the cloud storage.
+To create a document you have to create an upload request first, then upload the actual data to the returned `BlobURLPut`. Finally you need to update the metadata to make the entry visible.
 
 You need to create the `ID` (UUID-4) yourself. It is recommended to set the `VissibleName` and `ModifiedClient` attributes as well, but the API will accept requests without those attributes (the can be changed later through the `upload/update-status` call).
 
@@ -113,15 +113,13 @@ Newly created elements always need to have a `Version` of `1`!
 
 ### Payload Example
 
-The following payload creates a new folder named `A Document` at the top level.
+The following payload creates a new document at the top level.
 
 ```json
 [{
     "ID": "1dd71dfc-a463-4317-9428-ece0bff128b9",
     "Parent": "",
     "Type": "DocumentType",
-    "VissibleName": "A Document",
-    "ModifiedClient": "2018-01-24T21:02:59.624624Z",
     "Version": 1
 }]
 ```
@@ -142,6 +140,8 @@ The result contains a `BlobURLPut` attribute where the actual file content (PDF 
 	"BlobURLPutExpires": "2018-01-29T19:18:52.854382809Z"
 }]
 ```
+
+After the data has been uploaded, you need to do a metadata update as described in the next section to make it visible. There you can also provide a name and last modified date.
 
 :?: how are ebooks and PDFs differentiated?
 
