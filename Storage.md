@@ -30,7 +30,7 @@ The items used in the API are similar but not the same as the [*.metadata files]
 | `Version` | integer | The item's version counting starts at `1` |
 | `Message` | string  | This is used in API replies to return error messages regarding this item |
 | `Success` | boolean | This is used in API replies to signal that an error occurred handling this item (=false) |
-| `BlobURLGet` | string | :question: probably the download URL |
+| `BlobURLGet` | string | the download URL |
 | `BlobURLGetExpires` | datetime | when above URL expires |
 | `BlobURLPut` | string | Where the data for the file can be uploaded |
 | `BlobURLPutExpires` | datetime | when above URL expires |
@@ -107,7 +107,7 @@ There seems to be no way to download a readymade annotated PDF. You would need t
 
 To create a document you have to create an upload request first, then upload the actual data to the returned `BlobURLPut`. Finally you need to update the metadata to make the entry visible.
 
-You need to create the `ID` (UUID-4) yourself. It is recommended to set the `VissibleName` and `ModifiedClient` attributes as well, but the API will accept requests without those attributes (the can be changed later through the `upload/update-status` call).
+You need to create the `ID` (UUID-4) yourself. The uploaded file data needs to be a zip file as described in the download section. You can omit generating any thumbnails and when generating the `.content` file it seems to be okay to not have a `pageCount` attribute and make the `transform` attribute an empty array.
 
 Newly created elements always need to have a `Version` of `1`!
 
@@ -118,7 +118,6 @@ The following payload creates a new document at the top level.
 ```json
 [{
     "ID": "1dd71dfc-a463-4317-9428-ece0bff128b9",
-    "Parent": "",
     "Type": "DocumentType",
     "Version": 1
 }]
@@ -142,8 +141,6 @@ The result contains a `BlobURLPut` attribute where the actual file content (PDF 
 ```
 
 After the data has been uploaded, you need to do a metadata update as described in the next section to make it visible. There you can also provide a name and last modified date.
-
-:?: how are ebooks and PDFs differentiated?
 
 :?: how to upload a new version of an existing file?
 
