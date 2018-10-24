@@ -6,7 +6,7 @@ To talk to the API a new device (this can be a tablet or a desktop or mobile cli
 
 Send the POST request with an empty 'Authentication: Bearer' header.
 
-    POST https://my.remarkable.com/token/device/new
+    POST https://my.remarkable.com/token/json/2/device/new
 
 Payload:
 
@@ -30,7 +30,7 @@ Bearer Tokens should be refreshed before using. I haven't seen them expiring so 
 
 Simply send a GET request with the current token as 'Authentication: Bearer <token>' header.
 
-   GET https://my.remarkable.com/token/user/new
+   GET https://my.remarkable.com/token/json/2/user/new
 
 The response is the new token in plain text.
 
