@@ -6,7 +6,7 @@ All requests should be made with a Bearer authentication header. Input and Outpu
 
 The Storage API uses a JSON object to represent individual file or folder items. These items are passed to and from the calls described below. Not all of the fields are always present or needed.
 
-The items used in the API are similar but not the same as the [*.metadata files](http://remarkablewiki.com/index.php?title=Filesystem_layout#Metadata_file_format) located on the reMarkable device itself.
+The items used in the API are similar but not the same as the [*.metadata files](https://remarkablewiki.com/tech/filesystem#metadata_file_format) located on the reMarkable device itself.
 
 ```
 {
