@@ -4,7 +4,7 @@ In general all API requests require a Bearer Authentication token which is send 
 
 To talk to the API a new device (this can be a tablet or a desktop or mobile client) has to be registered through an 8 letter code. This generates a new Bearer Authentication token.
 
-Send the POST request with an empty 'Authentication: Bearer' header.
+Send the POST request with an empty 'Authorization: Bearer' header.
 
     POST https://my.remarkable.com/token/json/2/device/new
 
@@ -28,9 +28,9 @@ The response is the new token in plain text.
 
 Bearer Tokens should be refreshed before using. I haven't seen them expiring so far, but that might happen in the future.
 
-Simply send a GET request with the current token as 'Authentication: Bearer <token>' header.
+Simply send a POST request with the current token as 'Authorization: Bearer <token>' header.
 
-   GET https://my.remarkable.com/token/json/2/user/new
+   POST https://my.remarkable.com/token/json/2/user/new
 
 The response is the new token in plain text.
 
