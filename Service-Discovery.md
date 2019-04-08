@@ -16,4 +16,6 @@ The query parameters are as follows:
 
 ## Notifications
 
+    GET https://service-manager-production-dot-remarkable-production.appspot.com/service/json/1/notifications?environment=production&group=auth0%7C5a68dc51cb30df3877a1d7c4&apiVer=1
+
 This gives the endpoint for a notification websocket host. Haven't used it so far.
