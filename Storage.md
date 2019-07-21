@@ -56,7 +56,7 @@ Note that all calls accepting items as input, expect an array of items and will 
 | ------ | -------- | ------- | ------ |
 | `GET`  | `document-storage/json/2/docs` | none | list of items |
 
-This call queries *all* folders and files available. The reMarkable Tablet stores all files in a totally [flat hierarchy](http://remarkablewiki.com/index.php?title=Filesystem_layout#User_data_directory_structure) and so does the cloud service.
+This call queries *all* folders and files available. The reMarkable Tablet stores all files in a totally [flat hierarchy](https://remarkablewiki.com/tech/filesystem#user_data_directory_structure) and so does the cloud service.
 
 The response is an array of items in no apparent order. You will need to make sense of the hierarchy by inspecting the `Parent` attribute of each item. Items with an empty `Parent` attribute are located at the root level.
 
@@ -89,7 +89,7 @@ The response is an array of items in no apparent order. You will need to make se
 
 When you pass the `withBlob` parameter, you can download the document data from the returned `BlobURLGet` attribute using a simple GET request.
 
-The data you receive is a Zip-File containing the data described in the [reMarkable Wiki](http://remarkablewiki.com/index.php?title=Filesystem_layout#User_data_directory_structure) namely:
+The data you receive is a Zip-File containing the data described in the [reMarkable Wiki](https://remarkablewiki.com/tech/filesystem#user_data_directory_structure) namely:
 
 * `{id}.content`
 * `{id}.pagedata`
