@@ -18,7 +18,7 @@ Payload:
 }
 ```
 
-* `code` is the code generated at https://my.remarkable.com/generator-device
+* `code` is the code generated at https://my.remarkable.com/connect/desktop
 * `deviceDesc` describes he type of the device can be one of `desktop-windows`, FIXME what else?
 * `deviceID` a UUID-4, simply generate a new one to identify your client
 
