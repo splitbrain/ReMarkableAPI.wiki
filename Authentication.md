@@ -36,4 +36,4 @@ The response is the new token in plain text.
 
 ## Deregistering a Device (aka. logout)
 
-FIXME haven't figured this out, yet
+FIXME Update when this is implemented by reMarkable. It's currently not possible to remove a device.
