@@ -19,7 +19,7 @@ Payload:
 ```
 
 * `code` is the code generated at https://my.remarkable.com/connect/desktop or https://my.remarkable.com/connect/mobile
-* `deviceDesc` describes the type of the device can be one of `desktop-windows`, `desktop-macos`, `mobile-ios` FIXME what else?
+* `deviceDesc` describes the type of the device can be one of `desktop-windows`, `desktop-macos`, `mobile-ios`, `mobile-android`, `browser-chrome`, `remarkable` FIXME what else?
 * `deviceID` a UUID-4, simply generate a new one to identify your client
 
 The response is the new token in plain text.
