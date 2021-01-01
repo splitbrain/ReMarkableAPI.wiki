@@ -140,6 +140,8 @@ The result contains a `BlobURLPut` attribute where the actual file content (PDF 
 }]
 ```
 
+Note that the request PUTing the document should either have no `Content-Type` header or an empty `Content-Type` header.  Other headers will cause the signature check to fail, resulting in a 403 response.
+
 After the data has been uploaded, you need to do a metadata update as described in the next section to make it visible. There you can also provide a name and last modified date.
 
 :?: how to upload a new version of an existing file?
