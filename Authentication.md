@@ -6,7 +6,7 @@ To talk to the API a new device (this can be a tablet or a desktop or mobile cli
 
 Send the POST request with an empty 'Authorization: Bearer' header.
 
-    POST https://my.remarkable.com/token/json/2/device/new
+    POST https://webapp-production-dot-remarkable-production.appspot.com/token/json/2/device/new
 
 Payload:
 
