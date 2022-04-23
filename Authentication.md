@@ -1,8 +1,8 @@
-In general all API requests require a Bearer Authentication token which is send as a header in every request. The authenticatio API endpoint handles the creation and refreshing this token.
+In general all API requests require a Bearer Authentication token which is send as a header in every request. The authentication API endpoint handles the creation and refreshing this token.
 
 ## Registering a Device
 
-To talk to the API a new device (this can be a tablet or a desktop or mobile client) has to be registered through an 8 letter code. This generates a new Bearer Authentication token.
+To talk to the API, a new device (this can be a tablet or a desktop or mobile client) has to be registered through an 8 letter code. This generates a new Bearer Authentication token.
 
 Send the POST request with an empty 'Authorization: Bearer' header.
 
